@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { LinkedinIcon, GithubIcon, GitlabIcon, InstagramIcon, DribbbleIcon } from "@/assets"
+import { LinkedinIcon, GithubIcon, GitlabIcon, InstagramIcon, DribbbleIcon } from "@/assets";
 import { useRouter } from 'vue-router';
 import { prefersReducedMotion } from '@/utils/animations';
 import { CONST } from '@/utils/const';
@@ -13,272 +13,256 @@ const sectionRef = ref<HTMLElement | null>(null);
 let ctx: gsap.Context | null = null;
 
 onMounted(() => {
-    if (prefersReducedMotion() || !sectionRef.value) return;
+  if (prefersReducedMotion() || !sectionRef.value) return;
 
-    ctx = gsap.context(() => {
-        // Subtle parallax for decorative images (scaled first to avoid gaps)
-        const parallaxLayers: Record<string, { scale: number; yPercent: number }> = {
-            '.parallax-people': { scale: 1.25, yPercent: 10 },
-            '.parallax-visual': { scale: 1.15, yPercent: 8 },
-            '.parallax-tech': { scale: 1.15, yPercent: -6 },
-        };
+  ctx = gsap.context(() => {
+    const parallaxLayers: Record<string, { scale: number; yPercent: number }> = {
+      '.parallax-people': { scale: 1.2, yPercent: 12 },
+      '.parallax-visual': { scale: 1.18, yPercent: 10 },
+      '.parallax-tech': { scale: 1.15, yPercent: -8 },
+    };
 
-        Object.entries(parallaxLayers).forEach(([selector, cfg]) => {
-            gsap.set(selector, { scale: cfg.scale });
-            gsap.to(selector, {
-                yPercent: cfg.yPercent,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: selector,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 0.6,
-                },
-            });
-        });
-    }, sectionRef.value);
+    Object.entries(parallaxLayers).forEach(([selector, cfg]) => {
+      gsap.fromTo(
+        selector,
+        {
+          scale: cfg.scale,
+          yPercent: -cfg.yPercent,
+        },
+        {
+          scale: cfg.scale,
+          yPercent: cfg.yPercent,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.value,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        }
+      );
+    });
+  }, sectionRef.value);
 });
 
 onUnmounted(() => {
-    ctx?.revert();
+  ctx?.revert();
 });
 
 interface SocialLink {
-    name: string;
-    url: string;
-    icon: string;
-    customText?: string;
+  name: string;
+  url: string;
+  icon: string;
+  customText?: string;
 }
 
 const socialsTop = ref<SocialLink[]>([
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/mochilham1006', icon: LinkedinIcon },
-    { name: 'Gitlab', url: 'https://gitlab.com/mochilhamz1006', icon: GitlabIcon },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/mochilham1006', icon: LinkedinIcon },
+  { name: 'Gitlab', url: 'https://gitlab.com/mochilhamz1006', icon: GitlabIcon },
 ]);
 
 const socialsBottom = ref<SocialLink[]>([
-    { name: 'Instagram', url: 'https://www.instagram.com/moch.ilham10?igsh=cGhnZ2x1enZlOWZr', icon: InstagramIcon },
-    { name: 'GitHub', url: 'https://github.com/', icon: GithubIcon },
-    { name: 'Dribbble', url: 'https://dribbble.com/', icon: DribbbleIcon, customText: '' },
+  { name: 'Instagram', url: 'https://www.instagram.com/moch.ilham10?igsh=cGhnZ2x1enZlOWZr', icon: InstagramIcon },
+  { name: 'GitHub', url: 'https://github.com/mochammadilham06', icon: GithubIcon },
+  { name: 'Dribbble', url: 'https://dribbble.com/', icon: DribbbleIcon, customText: '' },
 ]);
 
-const router = useRouter()
+const router = useRouter();
 
 const handleDownloadCV = () => {
-    window.open(CONST.BASEURLCV, "_blank")
+  window.open(CONST.BASEURLCV, "_blank")
 }
 </script>
 
 <template>
-    <section ref="sectionRef" class="text-white w-full lg:max-w-7xl mx-auto px-4 py-8 lg:py-16">
-        <div class="container mx-auto">
-            <div v-reveal="{ stagger: 0.12, y: 60 }" class="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+  <section ref="sectionRef" class="w-full max-w-7xl mx-auto px-4 py-12 md:py-20">
+    <div v-reveal="{ stagger: 0.1, y: 50 }" class="grid grid-cols-1 lg:grid-cols-4 gap-5">
 
-                <div
-                    class="group relative col-span-1 rounded-2xl bg-gradient-to-b from-[#23293B] from-[39.84%] to-transparent flex flex-col justify-between overflow-hidden min-h-[240px]">
-                    <div class="p-5 lg:p-6 relative z-10">
-                        <p class="text-xs lg:text-sm font-semibold text-slate-400">FAVOURITE</p>
-                        <h3 class="text-xl lg:text-2xl font-bold mt-1">Always used Technology</h3>
-                    </div>
-                    <div class="h-full w-full absolute inset-0 pt-20 lg:pt-0">
-                        <img src="@/assets/icon-tech.png"
-                            class="parallax-tech w-full h-full overflow-hidden object-cover" loading="lazy" />
-                    </div>
-                    <div
-                        class="absolute -top-12 -right-12 w-32 h-32 col-span-3 bg-[#121120] blur-3xl rounded-full transition-all duration-500 group-hover:bg-blue-500/30 group-hover:scale-200">
-                    </div>
-                </div>
-
-                <div
-                    class="group relative rounded-2xl bg-[#121120] col-span-1 lg:col-span-3 overflow-hidden border border-[#313953]">
-                    <div class="p-5 lg:p-6">
-                        <p class="text-xs lg:text-sm font-semibold text-slate-400">LINKS</p>
-                        <h3 class="text-2xl lg:text-3xl font-bold mt-1 text-white">Social Media</h3>
-                    </div>
-
-                    <div class="mt-4 lg:mt-8 space-y-4 lg:space-y-8 overflow-hidden w-full pb-6">
-                        <div class="group/slider relative">
-                            <div class="animate-scroll-left flex w-max">
-                                <a v-for="(link, i) in socialsTop" :key="'a-' + i" :href="link.url" target="_blank"
-                                    class="mr-3 lg:mr-4 border border-white rounded-xl flex items-center justify-center h-20 lg:h-24 shrink-0 transition-colors py-3 px-4 lg:py-4 lg:px-6 min-w-[160px] lg:min-w-48 bg-[#1C1C2A] hover:bg-white/15 cursor-pointer">
-                                    <img :src="link.icon" class="w-auto h-8 lg:h-fit" :alt="link.name" />
-                                    <span v-if="link.customText" class="ml-3 font-medium text-sm lg:text-base">{{
-                                        link.customText }}</span>
-                                </a>
-                                <a v-for="(link, i) in socialsTop" :key="'b-' + i" :href="link.url" target="_blank"
-                                    class="mr-3 lg:mr-4 border border-white rounded-xl flex items-center justify-center h-20 lg:h-24 shrink-0 transition-colors py-3 px-4 lg:py-4 lg:px-6 min-w-[160px] lg:min-w-48 bg-[#1C1C2A] hover:bg-white/15 cursor-pointer">
-                                    <img :src="link.icon" class="w-auto h-8 lg:h-fit" :alt="link.name" />
-                                    <span v-if="link.customText" class="ml-3 font-medium text-sm lg:text-base">{{
-                                        link.customText }}</span>
-                                </a>
-                                <a v-for="(link, i) in socialsTop" :key="'c-' + i" :href="link.url" target="_blank"
-                                    class="mr-3 lg:mr-4 border border-white rounded-xl flex items-center justify-center h-20 lg:h-24 shrink-0 transition-colors py-3 px-4 lg:py-4 lg:px-6 min-w-[160px] lg:min-w-48 bg-[#1C1C2A] hover:bg-white/15 cursor-pointer">
-                                    <img :src="link.icon" class="w-auto h-8 lg:h-fit" :alt="link.name" />
-                                    <span v-if="link.customText" class="ml-3 font-medium text-sm lg:text-base">{{
-                                        link.customText }}</span>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="group/slider relative">
-                            <div class="animate-scroll-right flex w-max">
-                                <a v-for="(link, i) in socialsBottom" :key="'e-' + i" :href="link.url" target="_blank"
-                                    class="mr-3 lg:mr-4 border border-white rounded-xl flex items-center justify-center h-20 lg:h-24 shrink-0 transition-colors py-3 px-4 lg:py-4 lg:px-6 min-w-[160px] lg:min-w-48 bg-[#1C1C2A] hover:bg-white/15 cursor-pointer">
-                                    <img :src="link.icon" class="w-auto h-8 lg:h-fit" :alt="link.name" />
-                                    <span v-if="link.customText" class="ml-3 font-medium text-sm lg:text-lg">{{
-                                        link.customText }}</span>
-                                </a>
-                                <a v-for="(link, i) in socialsBottom" :key="'f-' + i" :href="link.url" target="_blank"
-                                    class="mr-3 lg:mr-4 border border-white rounded-xl flex items-center justify-center h-20 lg:h-24 shrink-0 transition-colors py-3 px-4 lg:py-4 lg:px-6 min-w-[160px] lg:min-w-48 bg-[#1C1C2A] hover:bg-white/15 cursor-pointer">
-                                    <img :src="link.icon" class="w-auto h-8 lg:h-fit" :alt="link.name" />
-                                    <span v-if="link.customText" class="ml-3 font-medium text-sm lg:text-lg">{{
-                                        link.customText }}</span>
-                                </a>
-                                <a v-for="(link, i) in socialsBottom" :key="'g-' + i" :href="link.url" target="_blank"
-                                    class="mr-3 lg:mr-4 border border-white rounded-xl flex items-center justify-center h-20 lg:h-24 shrink-0 transition-colors py-3 px-4 lg:py-4 lg:px-6 min-w-[160px] lg:min-w-48 bg-[#1C1C2A] hover:bg-white/15 cursor-pointer">
-                                    <img :src="link.icon" class="w-auto h-8 lg:h-fit" :alt="link.name" />
-                                    <span v-if="link.customText" class="ml-3 font-medium text-sm lg:text-lg">{{
-                                        link.customText }}</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-4 mt-2 lg:mt-6">
-                    <div v-reveal="{ stagger: 0.1, y: 50, delay: 0.1 }"
-                        class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8">
-
-                        <div
-                            class="group relative rounded-2xl p-6 lg:p-8 flex flex-col justify-end overflow-hidden bg-slate-900 min-h-[300px] lg:min-h-[300px]">
-                            <img src="@/assets/bg-visual.png" alt="Abstract background"
-                                class="parallax-visual absolute inset-0 w-full h-full object-cover group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
-                                loading="lazy" />
-                            <div
-                                class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent">
-                            </div>
-
-                            <div class="relative z-10">
-                                <p class="text-lg lg:text-xl font-semibold tracking-wider uppercase">The Journey</p>
-                                <h3 class="text-2xl lg:text-4xl font-bold mt-2 leading-tight text-white">
-                                    From Frontend Specialist to Full-Cycle Engineer
-                                </h3>
-                                <p
-                                    class="mt-4 text-slate-300 text-sm max-w-xs opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-500">
-                                    Passionate about architecting high-performance web applications and bridging the gap
-                                    between UI/UX and backend logic.
-                                </p>
-                                <p @click="router.push('/experience')"
-                                    class="inline-flex items-center mt-6 text-white font-medium hover:text-blue-400 transition-opacity duration-500 lg:group-hover:opacity-100 lg:opacity-0 cursor-pointer">
-                                    View Experience
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                        class="h-5 w-5 ml-2 group-hover/link:translate-x-1 transition-transform"
-                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                    </svg>
-                                </p>
-                            </div>
-                        </div>
-
-                        <div
-                            class="lg:row-span-2 group relative rounded-2xl flex flex-col justify-between overflow-hidden min-h-[400px] lg:min-h-full">
-                            <img src="@/assets/people.png" alt="Qlola Cash Management"
-                                class="parallax-people absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-40 transition-opacity duration-500"
-                                loading="lazy" />
-
-                            <div class="relative z-10 p-6 lg:p-10">
-                                <h1 class="text-xl lg:text-2xl font-semibold text-slate-300">Last Project</h1>
-                                <h3 class="text-4xl lg:text-6xl font-bold mt-1 uppercase leading-none">Banking Ecosystem
-                                    Architecture</h3>
-                            </div>
-
-                            <div
-                                class="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-end blur-bg p-6 lg:p-10 gap-4">
-                                <div>
-                                    <p class="text-xl lg:text-2xl font-semibold">Qlola Cash Management</p>
-                                    <p class="text-base lg:text-xl text-slate-400">Fintech / Micro Frontend</p>
-                                </div>
-                                <a href="https://bricams.bri.co.id" target="_blank" rel="noopener noreferrer"
-                                    class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white text-lg lg:text-xl font-medium py-2 px-6 rounded-xl shrink-0 transition-colors duration-300 border border-white/20 w-full sm:w-auto text-center">
-                                    Visit
-                                </a>
-                            </div>
-                        </div>
-
-                        <div @click="handleDownloadCV"
-                            class="group relative rounded-2xl border border-[#2C2A50] p-6 lg:p-8 overflow-hidden min-h-[250px] lg:min-h-[300px]">
-                            <div class="relative z-10">
-                                <p class="text-2xl font-semibold text-slate-400"></p>
-                                <h3 class="text-4xl lg:text-6xl font-bold mt-1 max-w-[80%] lg:max-w-[50%]">Download CV
-                                </h3>
-                            </div>
-                            <div class="absolute inset-0 flex justify-end items-end w-[100%] z-0">
-                                <div
-                                    class="relative h-fit transition-transform duration-500 group-hover:scale-105 translate-y-4 lg:translate-y-0">
-                                    <img src="@/assets/project.png" alt="Portfolio preview"
-                                        class="rounded-lg w-[260px] sm:w-[320px] lg:w-[370px]" loading="lazy" />
-                                    <div class="absolute inset-0 rounded-lg linear-project"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+      <!-- Bento 1: Tech Stack Preview -->
+      <div v-spotlight
+        class="spotlight-card group relative col-span-1 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between overflow-hidden min-h-[260px] transition-all duration-300 hover:border-white/20 hover:bg-white/[0.05]">
+        <div class="p-6 relative z-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[#adabc7]">Foundation</p>
+          <h3 class="text-xl font-semibold text-[#f5f5f7] mt-1.5 tracking-tight">System Architecture</h3>
         </div>
-    </section>
+        <div class="h-full w-full absolute inset-0 pt-16">
+          <img src="@/assets/icon-tech.png"
+            class="parallax-tech w-full h-full object-cover opacity-85 transition-opacity duration-300 group-hover:opacity-100"
+            alt="Technology icons" loading="lazy" />
+        </div>
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-[#09090d] via-transparent to-transparent pointer-events-none">
+        </div>
+      </div>
+
+      <!-- Bento 2: Social Media Marquee -->
+      <div v-spotlight
+        class="spotlight-card group relative rounded-2xl bg-white/[0.03] border border-white/10 col-span-1 lg:col-span-3 overflow-hidden p-6 flex flex-col justify-between transition-all duration-300 hover:border-white/20 hover:bg-white/[0.05]">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[#adabc7]">Network</p>
+          <h3 class="text-2xl font-semibold text-[#f5f5f7] mt-1 tracking-tight">Engineering Profiles &amp; Repositories
+          </h3>
+        </div>
+
+        <div class="mt-6 space-y-3.5 overflow-hidden w-full pb-2">
+          <!-- Marquee Left -->
+          <div class="flex overflow-hidden">
+            <div class="animate-scroll-left flex w-max gap-3">
+              <template v-for="n in 3" :key="'top-' + n">
+                <a v-for="(link, i) in socialsTop" :key="i + '-' + n" :href="link.url" target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 px-5 py-2.5 flex items-center gap-3 shrink-0 transition-all duration-200 cursor-pointer active:scale-95">
+                  <img :src="link.icon" class="w-5 h-5 object-contain" :alt="link.name" />
+                  <span class="text-sm text-[#f5f5f7] font-normal">{{ link.name }}</span>
+                </a>
+              </template>
+            </div>
+          </div>
+
+          <!-- Marquee Right -->
+          <div class="flex overflow-hidden">
+            <div class="animate-scroll-right flex w-max gap-3">
+              <template v-for="n in 3" :key="'bot-' + n">
+                <a v-for="(link, i) in socialsBottom" :key="i + '-' + n" :href="link.url" target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 px-5 py-2.5 flex items-center gap-3 shrink-0 transition-all duration-200 cursor-pointer active:scale-95">
+                  <img :src="link.icon" class="w-5 h-5 object-contain" :alt="link.name" />
+                  <span class="text-sm text-[#f5f5f7] font-normal">{{ link.name }}</span>
+                </a>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento 3, 4, 5 (Bottom Row) -->
+      <div class="lg:col-span-4 mt-2">
+        <div v-reveal="{ stagger: 0.1, y: 50, delay: 0.1 }" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <!-- Journey Card -->
+          <div v-spotlight
+            class="spotlight-card group relative rounded-2xl p-6 lg:p-8 flex flex-col justify-end overflow-hidden border border-white/10 bg-white/[0.03] min-h-[300px] transition-all duration-300 hover:border-white/20 hover:bg-white/[0.05]">
+            <img src="@/assets/bg-visual.png" alt="Visual atmosphere"
+              class="parallax-visual absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity duration-500"
+              loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#09090d] via-[#09090d]/70 to-transparent"></div>
+
+            <div class="relative z-10">
+              <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[#adabc7]">Specialization</p>
+              <h3 class="text-2xl lg:text-3xl font-semibold tracking-tight text-[#f5f5f7] mt-1.5 leading-snug">
+                From System Modeling to Full-Cycle Software Delivery
+              </h3>
+              <p class="mt-3 apple-body text-[#adabc7] text-sm max-w-sm">
+                Architecting resilient platforms, streamlining data-fetching pipelines, and turning complex domain
+                requirements into dependable digital products.
+              </p>
+              <button type="button" @click="router.push('/experience')"
+                class="inline-flex items-center gap-1.5 mt-5 text-sm font-medium text-[#FF512F] hover:text-[#FF6B4D] transition-colors duration-200 cursor-pointer active:scale-95">
+                View Professional Track Record
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Flagship Project Card -->
+          <div v-spotlight
+            class="spotlight-card group relative rounded-2xl border border-white/10 flex flex-col justify-between overflow-hidden min-h-[340px] bg-[#0d0c17] transition-all duration-300 hover:border-white/20">
+            <img src="@/assets/people.png" alt="Qlola Cash Management"
+              class="parallax-people absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-75 transition-opacity duration-500"
+              loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#09090d] via-black/40 to-transparent"></div>
+
+            <div class="relative z-10 p-6 lg:p-8">
+              <span class="text-xs font-semibold uppercase tracking-[0.25em] text-[#adabc7]">Enterprise Showcase</span>
+              <h3 class="text-3xl lg:text-4xl font-semibold text-[#f5f5f7] mt-1 tracking-tight">Corporate Banking
+                Platform
+              </h3>
+            </div>
+
+            <div
+              class="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-end p-6 lg:p-8 gap-4 bg-[#09090d]/80 backdrop-blur-md border-t border-white/10">
+              <div>
+                <p class="text-lg font-semibold text-[#f5f5f7]">Bank BRI — Qlola Cash Management</p>
+                <p class="text-sm text-[#adabc7]">High-Throughput Fintech &bull; Micro-Frontend Architecture</p>
+              </div>
+              <a href="https://bricams.bri.co.id" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-full bg-[#FF512F] hover:bg-[#FF6445] text-white px-5 py-2 text-sm font-medium transition-all duration-200 active:scale-95 cursor-pointer shadow-none">
+                Live Portal
+              </a>
+            </div>
+          </div>
+
+          <!-- Download CV Card with Apple Product Shadow -->
+          <div v-spotlight @click="handleDownloadCV"
+            class="spotlight-card group relative rounded-2xl border border-white/10 bg-[#0c0b13] p-6 lg:p-8 overflow-hidden min-h-[220px] transition-all duration-300 hover:border-white/25 hover:bg-[#100f19] cursor-pointer lg:col-span-2 flex flex-col sm:flex-row items-center justify-between gap-6 apple-product-shadow">
+            <div class="relative z-10 max-w-md">
+              <span class="text-xs font-semibold uppercase tracking-[0.25em] text-[#adabc7]">Official Resume</span>
+              <h3 class="text-3xl lg:text-4xl font-semibold tracking-tight text-[#f5f5f7] mt-1">Download Curriculum
+                Vitae</h3>
+              <p class="text-sm text-[#adabc7] mt-2">
+                Detailed career chronology, enterprise project deliverables, technical competencies, and professional
+                credentials.
+              </p>
+              <div class="mt-5">
+                <span
+                  class="inline-flex items-center justify-center rounded-full bg-white/10 border border-white/15 px-5 py-2 text-sm font-medium text-[#f5f5f7] group-hover:bg-[#FF512F] group-hover:border-[#FF512F] transition-all duration-200 active:scale-95">
+                  Download PDF
+                </span>
+              </div>
+            </div>
+
+            <!-- Preview Mockup with Apple Product Shadow -->
+            <div class="relative w-full sm:w-auto flex justify-center sm:justify-end">
+              <div
+                class="rounded-xl overflow-hidden apple-product-shadow border border-white/10 transition-transform duration-500 group-hover:scale-105 max-w-[280px]">
+                <img src="@/assets/project.png" alt="Portfolio preview" class="w-full h-auto object-cover"
+                  loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
 </template>
 
 <style scoped>
-.linear-bg {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.69) 100%);
-}
-
-.linear-project {
-    background: linear-gradient(90deg, #55555f 0%, rgba(0, 0, 0, 0) 100%);
-}
-
-.blur-bg {
-    background: rgba(0, 0, 0, 0.69);
-    backdrop-filter: blur(7px);
-}
-
 @keyframes scrollLeft {
-    0% {
-        transform: translateX(0);
-    }
+  0% {
+    transform: translateX(0);
+  }
 
-    100% {
-        transform: translateX(-25%);
-    }
+  100% {
+    transform: translateX(-33.333%);
+  }
 }
 
 @keyframes scrollRight {
-    0% {
-        transform: translateX(-25%);
-    }
+  0% {
+    transform: translateX(-33.333%);
+  }
 
-    100% {
-        transform: translateX(0);
-    }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .animate-scroll-left {
-    display: flex;
-    width: max-content;
-    animation: scrollLeft 30s linear infinite;
-    will-change: transform;
+  display: flex;
+  width: max-content;
+  animation: scrollLeft 35s linear infinite;
+  will-change: transform;
 }
 
 .animate-scroll-right {
-    display: flex;
-    width: max-content;
-    animation: scrollRight 30s linear infinite;
-    will-change: transform;
+  display: flex;
+  width: max-content;
+  animation: scrollRight 35s linear infinite;
+  will-change: transform;
 }
-
-/* .group\/slider:hover .animate-scroll-left,
-.group\/slider:hover .animate-scroll-right {
-    animation-play-state: paused;
-} */
 </style>

@@ -51,16 +51,16 @@ export const vReveal: Directive<HTMLElement, RevealValue> = {
     if ((opts as unknown as { enabled?: boolean }).enabled === false) return;
 
     const {
-      y = 40,
+      y = 48,
       x = 0,
-      scale = 1,
-      blur = 0,
+      scale = 0.96,
+      blur = 8,
       stagger = 0.08,
-      duration = 0.9,
+      duration = 0.95,
       delay = 0,
       ease = EASE,
       trigger = null,
-      start = "top 85%",
+      start = 'top 88%',
       once = true,
       self = false,
     } = opts;
