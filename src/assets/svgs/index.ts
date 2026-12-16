@@ -3,6 +3,7 @@ export { default as AwsIcon } from "./aws.svg";
 export { default as CiscoIcon } from "./cisco.svg";
 export { default as GoogleIcon } from "./google.svg";
 export { default as LinkedinIcon } from "./linkedin.svg";
+export { default as KafkaIcon } from "./kafka.svg";
 
 // UI Elements
 export { default as ComputerIcon } from "./computer.svg";

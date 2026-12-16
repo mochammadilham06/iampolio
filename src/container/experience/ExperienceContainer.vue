@@ -1,204 +1,376 @@
-<script setup>
-import { onMounted, ref } from 'vue';
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue';
 import { ExperienceService } from '@/service';
 
-const { getExperience } = ExperienceService();
-const isLoading = ref(true); // Default true on mount so the skeleton shows first
+interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  description: string;
+  tech_stack: string[];
+  start_date: string;
+  end_date: string;
+  link?: string;
+  is_active: boolean;
+  status: 'ACTIVE' | 'COMPLETED';
+  category?: 'banking' | 'consultancy' | 'agency';
+  monogram?: string;
+  duration?: string;
+  highlights: string[];
+}
 
-const experiences = ref([]);
+const { getExperience } = ExperienceService();
+const isLoading = ref(true);
+const rawExperiences = ref<any[]>([]);
+const selectedFilter = ref<'all' | 'banking' | 'consultancy'>('all');
+
+const COMPANY_ENRICHMENT: Record<
+  string,
+  {
+    category: 'banking' | 'consultancy' | 'agency';
+    monogram: string;
+    duration: string;
+    linkTitle: string;
+    linkUrl: string;
+    normalizedRole: string;
+  }
+> = {
+  'PT Bank Rakyat Indonesia, Tbk': {
+    category: 'banking',
+    monogram: 'BRI',
+    duration: 'Jan 2026 - Present',
+    linkTitle: 'bri.co.id',
+    linkUrl: 'https://bri.co.id',
+    normalizedRole: 'Associate IT Project Officer',
+  },
+  'PT Orde Digital Intelektual': {
+    category: 'banking',
+    monogram: 'ORD',
+    duration: 'Jun 2023 - Jan 2026 • 2 yrs 8 mos',
+    linkTitle: 'ordent.co',
+    linkUrl: 'https://ordent.co',
+    normalizedRole: 'Software Engineer - Enterprise Platforms',
+  },
+  'Accenture': {
+    category: 'consultancy',
+    monogram: 'ACN',
+    duration: 'Dec 2023 - Mar 2024 • 4 mos',
+    linkTitle: 'accenture.com',
+    linkUrl: 'https://www.accenture.com',
+    normalizedRole: 'Software Engineer - Client Systems',
+  },
+  'PT Gebra Kreativa Global': {
+    category: 'agency',
+    monogram: 'GKG',
+    duration: 'Mar 2023 - Jun 2023 • 4 mos',
+    linkTitle: 'oxinos.id',
+    linkUrl: 'https://www.oxinos.id',
+    normalizedRole: 'Software Engineer - Web Applications',
+  },
+};
+
+const experiences = computed<ExperienceItem[]>(() => {
+  return rawExperiences.value.map((item, idx) => {
+    const enrichment = COMPANY_ENRICHMENT[item.company] || {
+      category: 'consultancy',
+      monogram: item.company?.slice(0, 3)?.toUpperCase() || 'ENG',
+      duration: `${item.start_date} - ${item.end_date}`,
+      linkTitle: 'Company Link',
+      linkUrl: item.link || '',
+      normalizedRole: item.role,
+    };
+
+    // Extract bullet points from description
+    const descLines = String(item.description || '')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    const summary = descLines.find((l) => !l.startsWith('•')) || descLines[0] || '';
+    const highlights = descLines
+      .filter((l) => l.startsWith('•'))
+      .map((l) => l.replace(/^•\s*/, ''));
+
+    return {
+      id: item.id ?? `exp-${idx}`,
+      role: enrichment.normalizedRole,
+      company: item.company,
+      description: summary,
+      highlights: highlights.length ? highlights : [],
+      tech_stack: item.tech_stack || ['TypeScript', 'Software Engineering'],
+      start_date: item.start_date,
+      end_date: item.end_date,
+      link: enrichment.linkUrl || item.link,
+      is_active: Boolean(item.is_active),
+      status: item.is_active ? 'ACTIVE' : 'COMPLETED',
+      category: enrichment.category,
+      monogram: enrichment.monogram,
+      duration: enrichment.duration,
+    };
+  });
+});
+
+const filteredExperiences = computed(() => {
+  if (selectedFilter.value === 'all') return experiences.value;
+  if (selectedFilter.value === 'banking') {
+    return experiences.value.filter((e) => e.category === 'banking');
+  }
+  return experiences.value.filter((e) => e.category === 'consultancy' || e.category === 'agency');
+});
 
 const handleGetExperience = async () => {
-    isLoading.value = true;
-    try {
-        const res = await getExperience();
-        experiences.value = res?.myportfolio_experience?.map((item) => ({
-            ...item,
-            status: item?.is_active ? 'ACTIVE' : 'COMPLETED'
-        })) || [];
-    } catch (error) {
-        console.error(error);
-    } finally {
-        isLoading.value = false;
-    }
+  isLoading.value = true;
+  try {
+    const res = await getExperience();
+    rawExperiences.value = res?.myportfolio_experience || [];
+  } catch (error) {
+    console.error('[getExperience]: ', error);
+  } finally {
+    isLoading.value = false;
+  }
+};
+
+const handleDownloadCV = () => {
+  window.open(
+    'https://drive.google.com/file/d/18pZ1UrONICWv_xCaMizgYU2DnNS5N3hG/view?usp=sharing',
+    '_blank'
+  );
 };
 
 onMounted(() => {
-    handleGetExperience();
+  handleGetExperience();
 });
 </script>
 
 <template>
-    <div class="min-h-screen text-white px-4 pt-28 pb-8 md:p-8 md:py-24 relative overflow-hidden bg-[#121120]">
-        <!-- Decorative glow matching the home page -->
-        <div class="hero-glow w-[460px] h-[460px] bg-[#FF512F]/10 -top-32 -left-40"></div>
-        <div class="hero-glow w-[420px] h-[420px] bg-[#F09819]/[0.07] -bottom-24 -right-32"></div>
-        <div class="absolute inset-0 bg-grid opacity-60"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-[#121120]/60 via-transparent to-[#121120]"></div>
-        <div class="max-w-5xl mx-auto relative z-10">
+  <div class="min-h-screen text-[#f5f5f7] px-4 pt-28 pb-20 md:p-8 md:py-24 relative overflow-hidden bg-[#09090d]">
+    <!-- Linear-style Ambient Aurora Flare -->
+    <div class="aurora-beam absolute -top-32 left-1/2 -translate-x-1/2 w-[1100px] h-[450px] pointer-events-none opacity-50"></div>
 
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16 relative">
-                <div class="absolute left-0 top-2 bottom-2 w-1 bg-[#FF512F] rounded-full hidden md:block"></div>
-
-                <div class="w-full md:w-auto md:mx-6">
-                    <h1 class="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none">
-                        MY <br />
-                        <span
-                            class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">JOURNEY</span>
-                    </h1>
-
-                    <div class="flex items-center gap-4 mt-4 text-xs text-gray-400">
-                        <div class="flex items-center">
-                            <span class="w-2 h-2 rounded-full bg-[#FF512F] mr-2 animate-pulse"></span>
-                            BRANCH: MAIN
-                        </div>
-                        <div>LAST COMMIT: TODAY</div>
-                    </div>
-                </div>
-
-                <div class="hidden md:flex gap-8 text-right text-sm" v-if="!isLoading">
-                    <div>
-                        <div class="text-gray-500 text-xs uppercase tracking-widest">Total Exp</div>
-                        <div class="text-2xl font-bold">{{ new Date().getFullYear() - 2023 }}+ Years</div>
-                    </div>
-                    <div>
-                        <div class="text-gray-500 text-xs uppercase tracking-widest">Projects</div>
-                        <div class="text-2xl font-bold">10+</div>
-                    </div>
-                </div>
-                <div class="hidden md:flex gap-8 text-right text-sm" v-else>
-                    <div class="flex flex-col items-end gap-2">
-                        <div class="h-3 w-20 bg-gray-800 rounded animate-pulse"></div>
-                        <div class="h-8 w-16 bg-gray-800 rounded animate-pulse"></div>
-                    </div>
-                    <div class="flex flex-col items-end gap-2">
-                        <div class="h-3 w-20 bg-gray-800 rounded animate-pulse"></div>
-                        <div class="h-8 w-12 bg-gray-800 rounded animate-pulse"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="relative">
-                <div class="absolute left-4 md:left-0 top-2 bottom-0 w-px bg-white/10"></div>
-
-                <div v-if="isLoading">
-                    <div v-for="i in 3" :key="i" class="relative mb-12 ml-12 md:ml-8">
-                        <div
-                            class="absolute -left-[41px] md:-left-[37px] top-5 w-4 h-4 rounded-full bg-gray-800 border-2 border-[#121120] z-20">
-                        </div>
-                        <div class="absolute -left-[35px] top-7 w-8 h-px bg-white/10"></div>
-
-                        <div class="relative border border-gray-800 rounded-lg p-6 md:p-8 bg-white/[0.04]">
-
-                            <div class="hidden md:flex absolute top-4 right-4 items-center gap-2">
-                                <div class="w-2 h-2 rounded-full bg-gray-700 animate-pulse"></div>
-                                <div class="h-3 w-16 bg-gray-800 rounded animate-pulse"></div>
-                            </div>
-
-                            <div class="h-8 w-1/3 bg-gray-800 rounded mb-4 animate-pulse"></div>
-
-                            <div class="flex items-center gap-3 mb-6">
-                                <div class="h-4 w-1/4 bg-gray-800 rounded animate-pulse"></div>
-                                <div class="h-4 w-2 bg-gray-800 rounded animate-pulse"></div>
-                                <div class="h-4 w-1/4 bg-gray-800 rounded animate-pulse"></div>
-                            </div>
-
-                            <div class="space-y-2 mb-8 max-w-3xl">
-                                <div class="h-3 w-full bg-gray-800 rounded animate-pulse"></div>
-                                <div class="h-3 w-5/6 bg-gray-800 rounded animate-pulse"></div>
-                                <div class="h-3 w-4/6 bg-gray-800 rounded animate-pulse"></div>
-                            </div>
-
-                            <div class="flex flex-wrap gap-2">
-                                <div v-for="j in 4" :key="j"
-                                    class="h-6 w-16 bg-gray-800 rounded border border-white/5 animate-pulse"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div v-reveal="{ stagger: 0.12, y: 60 }" v-else>
-                    <div v-for="(exp, index) in experiences" :key="exp.id" class="relative mb-12 ml-12 md:ml-8 group">
-                        <div
-                            class="absolute -left-[41px] md:-left-[37px] top-5 w-4 h-4 rounded-full bg-[#FF512F] border-2 border-[#121120] z-20 animate-pulse-orange shadow-[0_0_10px_#FF512F70]">
-                        </div>
-                        <div
-                            class="absolute -left-[35px] top-7 w-8 h-px bg-white/10 group-hover:bg-[#FF512F]/50 transition-colors duration-300">
-                        </div>
-
-                        <div
-                            class="relative border border-white/10 bg-white/[0.04] rounded-lg p-6 md:p-8 backdrop-blur-md transition-all duration-500 ease-out 
-                                    group-hover:border-[#FF512F] group-hover:shadow-[0_0_30px_-5px_rgba(255,81,47,0.3)] group-hover:-translate-y-1">
-
-                            <div class="absolute top-4 right-4 font-mono text-[10px] text-[#FF512F]">
-                                <div class="flex items-center mt-1">
-                                    <span v-if="exp.status === 'ACTIVE'"
-                                        class="w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
-                                    <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                        fill="currentColor" class="w-3 h-3 mr-1">
-                                        <path fill-rule="evenodd"
-                                            d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    STATUS: {{ exp.status }}
-                                </div>
-                            </div>
-
-                            <h2
-                                class="text-3xl font-bold mb-2 pr-20 md:pr-0 transition-colors duration-300 group-hover:text-[#FF512F]">
-                                {{ exp.company }}
-                            </h2>
-
-                            <div class="flex flex-wrap items-center gap-3 text-sm mb-6 uppercase tracking-wider">
-                                <span class="text-[#FF512F] font-bold">{{ exp.role }}</span>
-                                <span class="text-gray-500">•</span>
-                                <span class="text-gray-400">{{ exp.start_date }} - {{ exp.end_date }}</span>
-                            </div>
-
-                            <p class="text-gray-400 leading-relaxed whitespace-pre-line mb-8 max-w-3xl">
-                                {{ exp.description }}
-                            </p>
-
-                            <div class="flex flex-wrap gap-2">
-                                <span v-for="tech in exp.tech_stack" :key="tech"
-                                    class="px-3 py-1 text-xs uppercase tracking-wider bg-white/5 border border-white/10 text-gray-300 rounded hover:bg-[#FF512F]/10 hover:text-[#FF512F] hover:border-[#FF512F]/50 transition-colors cursor-default">
-                                    {{ tech }}
-                                </span>
-                            </div>
-
-                            <div
-                                class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0 hidden md:flex items-center text-xs text-[#FF512F] font-bold tracking-widest uppercase cursor-pointer">
-                                VIEW DETAILS
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                                    stroke="currentColor"
-                                    class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="max-w-5xl mx-auto relative z-10">
+      <!-- Apple Editorial Header -->
+      <div v-reveal="{ y: 40 }" class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+        <div>
+          <span class="apple-caption uppercase tracking-[0.25em] text-[#adabc7] font-medium block mb-3">
+            Professional Experience
+          </span>
+          <h1 class="apple-hero-display tracking-tight text-[#f5f5f7]">
+            Work History &amp; Impact
+          </h1>
+          <p class="apple-body text-[#adabc7] mt-3 max-w-xl">
+            A proven engineering track record across state-owned banking, global technology consulting, and enterprise digital platforms—specializing in high-concurrency transactional systems, distributed microservices, and enterprise software architectures.
+          </p>
         </div>
+
+        <!-- Metric Badges -->
+        <div class="flex gap-6 text-left md:text-right" v-if="!isLoading">
+          <div class="border-l md:border-l-0 md:border-r border-white/10 pl-4 md:pl-0 md:pr-6">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-[#adabc7] block">Track Record</span>
+            <span class="text-2xl font-semibold text-[#f5f5f7]">{{ new Date().getFullYear() - 2023 }}+ Years</span>
+          </div>
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-[#adabc7] block">Enterprise Scope</span>
+            <span class="text-2xl font-semibold text-[#f5f5f7]">4 Organizations</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Category Pills -->
+      <div v-reveal="{ y: 20, delay: 0.1 }" class="flex items-center gap-2 mb-12 pb-4 border-b border-white/10">
+        <button
+          @click="selectedFilter = 'all'"
+          class="px-4 py-1.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer border active:scale-95"
+          :class="
+            selectedFilter === 'all'
+              ? 'bg-[#FF512F] text-white border-[#FF512F] shadow-[0_0_16px_rgba(255,81,47,0.35)]'
+              : 'bg-white/[0.03] text-[#adabc7] border-white/10 hover:border-white/20 hover:text-white'
+          "
+        >
+          All Milestones ({{ experiences.length }})
+        </button>
+        <button
+          @click="selectedFilter = 'banking'"
+          class="px-4 py-1.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer border active:scale-95"
+          :class="
+            selectedFilter === 'banking'
+              ? 'bg-[#FF512F] text-white border-[#FF512F] shadow-[0_0_16px_rgba(255,81,47,0.35)]'
+              : 'bg-white/[0.03] text-[#adabc7] border-white/10 hover:border-white/20 hover:text-white'
+          "
+        >
+          Enterprise Banking
+        </button>
+        <button
+          @click="selectedFilter = 'consultancy'"
+          class="px-4 py-1.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer border active:scale-95"
+          :class="
+            selectedFilter === 'consultancy'
+              ? 'bg-[#FF512F] text-white border-[#FF512F] shadow-[0_0_16px_rgba(255,81,47,0.35)]'
+              : 'bg-white/[0.03] text-[#adabc7] border-white/10 hover:border-white/20 hover:text-white'
+          "
+        >
+          Consulting &amp; Solutions
+        </button>
+      </div>
+
+      <!-- Timeline Structure -->
+      <div class="relative">
+        <!-- Connecting Hairline Spine with Gradient Glow -->
+        <div class="absolute left-3.5 md:left-5 top-4 bottom-8 w-px bg-gradient-to-b from-[#FF512F] via-white/15 to-white/5"></div>
+
+        <!-- Skeleton -->
+        <div v-if="isLoading" class="space-y-8">
+          <div v-for="i in 3" :key="i" class="relative ml-10 md:ml-14">
+            <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-8 h-48 animate-pulse"></div>
+          </div>
+        </div>
+
+        <!-- Experience Card List -->
+        <div v-else v-reveal="{ stagger: 0.1, y: 40 }" class="space-y-8">
+          <div
+            v-for="(exp, index) in filteredExperiences"
+            :key="exp.id ?? index"
+            class="relative ml-10 md:ml-14 group"
+          >
+            <!-- Timeline Node Indicator -->
+            <div
+              class="absolute -left-[35px] md:-left-[46px] top-7 w-4 h-4 rounded-full border-2 border-[#09090d] z-20 transition-all duration-300 flex items-center justify-center"
+              :class="
+                exp.status === 'ACTIVE'
+                  ? 'bg-[#FF512F] shadow-[0_0_16px_#FF512F]'
+                  : 'bg-white/20 group-hover:bg-[#FF512F] group-hover:shadow-[0_0_12px_#FF512F]'
+              "
+            >
+              <div v-if="exp.status === 'ACTIVE'" class="w-1.5 h-1.5 rounded-full bg-white"></div>
+            </div>
+
+            <!-- Apple & Linear Spotlight Card -->
+            <div
+              v-spotlight
+              class="spotlight-card group rounded-2xl border border-white/10 bg-[#0c0b13] p-6 md:p-8 transition-all duration-300 hover:border-white/25 hover:bg-[#100f19] apple-product-shadow"
+            >
+              <!-- Card Header Row -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-white/5">
+                <div class="flex items-center gap-3">
+                  <!-- Monogram Badge -->
+                  <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center font-mono font-bold text-xs text-[#FF512F] group-hover:border-[#FF512F]/40 transition-colors">
+                    {{ exp.monogram }}
+                  </div>
+                  <div>
+                    <h3 class="text-base font-semibold text-[#f5f5f7] tracking-tight flex items-center gap-2">
+                      <span>{{ exp.company }}</span>
+                      <a
+                        v-if="exp.link"
+                        :href="exp.link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-xs text-[#adabc7] hover:text-[#FF512F] transition-colors inline-flex items-center"
+                        :title="exp.company"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                      </a>
+                    </h3>
+                    <span class="text-xs font-mono text-[#adabc7]/70 block mt-0.5">
+                      {{ exp.duration }}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Status Pill -->
+                <div>
+                  <span
+                    v-if="exp.status === 'ACTIVE'"
+                    class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 text-xs font-mono"
+                  >
+                    <span class="relative flex h-1.5 w-1.5">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                    </span>
+                    Current Role
+                  </span>
+                  <span
+                    v-else
+                    class="rounded-full px-3 py-1 border border-white/10 bg-white/[0.03] text-xs font-mono text-[#adabc7]"
+                  >
+                    Milestone Completed
+                  </span>
+                </div>
+              </div>
+
+              <!-- Role Title -->
+              <h2 class="text-2xl md:text-3xl font-semibold text-[#f5f5f7] tracking-tight mb-3 group-hover:text-white transition-colors">
+                {{ exp.role }}
+              </h2>
+
+              <!-- Summary Description -->
+              <p v-if="exp.description" class="apple-body text-sm text-[#adabc7] leading-relaxed mb-4">
+                {{ exp.description }}
+              </p>
+
+              <!-- Key Achievements / Highlights -->
+              <div v-if="exp.highlights.length" class="space-y-2 mb-6 pt-1">
+                <div
+                  v-for="(hl, hIdx) in exp.highlights"
+                  :key="hIdx"
+                  class="flex items-start gap-2.5 text-xs text-[#adabc7] leading-relaxed"
+                >
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-[#FF512F] shrink-0"></span>
+                  <span>{{ hl }}</span>
+                </div>
+              </div>
+
+              <!-- Tech Stack Badges -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-4 border-t border-white/5">
+                <span class="text-[10px] font-mono uppercase text-[#adabc7]/50 mr-1.5">Stack:</span>
+                <span
+                  v-for="tech in exp.tech_stack"
+                  :key="tech"
+                  class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-white/[0.03] border border-white/10 text-[#f5f5f7] hover:border-white/20 transition-colors cursor-default"
+                >
+                  {{ tech }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Executive Inquiry & Resume Banner -->
+      <div
+        v-reveal="{ y: 30, delay: 0.15 }"
+        v-spotlight
+        class="spotlight-card rounded-2xl border border-white/10 bg-[#0c0b13] p-8 mt-16 flex flex-col md:flex-row items-center justify-between gap-6 apple-product-shadow"
+      >
+        <div class="max-w-xl text-center md:text-left">
+          <span class="text-xs font-mono uppercase tracking-[0.2em] text-[#FF512F] block mb-1">
+            Documentation &amp; Background
+          </span>
+          <h3 class="text-2xl font-semibold text-[#f5f5f7] tracking-tight">
+            Need complete engineering credentials?
+          </h3>
+          <p class="text-xs text-[#adabc7] mt-1.5 leading-relaxed">
+            Download the comprehensive PDF curriculum vitae detailing architectural impact, enterprise deliverables, and references.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            @click="handleDownloadCV"
+            class="px-6 py-2.5 rounded-full bg-[#FF512F] hover:bg-[#FF6445] text-white text-xs font-mono font-medium transition-all duration-200 active:scale-95 cursor-pointer shadow-[0_0_20px_rgba(255,81,47,0.35)]"
+          >
+            Download PDF Resume
+          </button>
+          <a
+            href="https://www.linkedin.com/in/mochilham1006/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/10 text-[#f5f5f7] text-xs font-mono transition-all duration-200 active:scale-95 cursor-pointer"
+          >
+            LinkedIn Profile
+          </a>
+        </div>
+      </div>
     </div>
+  </div>
 </template>
-
-<style scoped>
-@keyframes pulse-orange {
-    0% {
-        box-shadow: 0 0 0 0 rgba(255, 81, 47, 0.7);
-    }
-
-    70% {
-        box-shadow: 0 0 0 15px rgba(255, 81, 47, 0);
-    }
-
-    100% {
-        box-shadow: 0 0 0 0 rgba(255, 81, 47, 0);
-    }
-}
-
-.animate-pulse-orange {
-    animation: pulse-orange 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-</style>

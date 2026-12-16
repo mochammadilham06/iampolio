@@ -1,76 +1,154 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { prefersReducedMotion } from '@/utils/animations';
+import { KafkaIcon } from '@/assets/svgs';
 
-const tectStack = ref([{
-    name: 'Reactjs',
-    description: 'A JavaScript library for building user interfaces, maintained by Facebook.',
-    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg'
-}, {
-    name: 'Tailwind CSS',
-    description: 'A utility-first CSS framework for rapid UI development.',
-    icon: 'https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg'
-}, {
-    name: 'TypeScript',
-    description: 'A superset of JavaScript that adds static typing and other features.',
-    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg'
-}, {
-    name: 'Node.js',
-    description: 'A JavaScript runtime built on Chrome\'s V8 JavaScript engine.',
-    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg'
-}, {
-    name: 'Git',
-    description: 'A distributed version control system for tracking changes in source code.',
-    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg'
-}, {
-    name: 'Golang',
-    description: 'An open-source programming language that makes it easy to build simple, reliable, and efficient software.',
+gsap.registerPlugin(ScrollTrigger);
+
+const macbookRef = ref<HTMLElement | null>(null);
+const sectionRef = ref<HTMLElement | null>(null);
+let ctx: gsap.Context | null = null;
+
+const techStack = ref([
+  {
+    name: 'Go & Node.js',
+    description: 'High-throughput microservices, concurrent worker routines, resilient REST & gRPC APIs, and scalable backend event loops.',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg'
-}])
+  },
+  {
+    name: 'PostgreSQL & Redis',
+    description: 'ACID-compliant transactional schema modeling, query indexing, distributed caching, and database connection pooling.',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg'
+  },
+  {
+    name: 'Docker & Kubernetes',
+    description: 'Containerized service topologies, cloud-native orchestration, automated CI/CD pipelines, and infrastructure governance.',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg'
+  },
+  {
+    name: 'Kafka & Event Streaming',
+    description: 'Asynchronous event streaming, message broker decoupling, background processing queues, and distributed telemetry.',
+    icon: KafkaIcon
+  },
+  {
+    name: 'TypeScript & Architecture',
+    description: 'Strict end-to-end domain contracts, schema validation, and robust enterprise codebases resistant to runtime regressions.',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg'
+  },
+  {
+    name: 'Modern Web Frontends',
+    description: 'React, Next.js, and Vue 3 frontend architectures engineered for sub-second LCP, atomic components, and seamless API integration.',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg'
+  }
+]);
+
+onMounted(() => {
+  if (prefersReducedMotion() || !macbookRef.value || !sectionRef.value) return;
+
+  ctx = gsap.context(() => {
+    gsap.fromTo(
+      macbookRef.value,
+      {
+        y: 60,
+        scale: 0.92,
+        rotateX: 18,
+        opacity: 0.8,
+        transformOrigin: '50% 0%',
+      },
+      {
+        y: 0,
+        scale: 1,
+        rotateX: 0,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: macbookRef.value,
+          start: 'top 85%',
+          end: 'bottom 45%',
+          scrub: 0.8,
+        },
+      }
+    );
+  }, sectionRef.value);
+});
+
+onUnmounted(() => {
+  ctx?.revert();
+});
 </script>
 
 <template>
-    <div class="py-16 max-w-7xl mx-auto px-4 text-white">
-        <div v-reveal="{ y: 40 }">
-            <h1 class="text-5xl font-bold text-center tracking-wide">Frameworks & Techs</h1>
-            <div class="opacity-70 max-w-3xl text-center mx-auto my-4 text-lg">
-                <p>There are the tools and frameworks with which i feel
-                    more comfortable without limiting my self to them
-                    because i have to worked with react, postgresql, graphql, golang, vue, and many more...
-                </p>
-                <p>my main stack is :</p>
-            </div>
-        </div>
-
-        <!-- Ticker tech stack -->
-        <div v-reveal="{ y: 30 }" class="marquee-paused relative my-10 overflow-hidden">
-            <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#121120] to-transparent z-10"></div>
-            <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#121120] to-transparent z-10"></div>
-            <div class="marquee-track items-center gap-10 py-2">
-                <template v-for="n in 2" :key="n">
-                    <div v-for="(value, index) in tectStack" :key="index + '-' + n"
-                        class="flex items-center gap-3 shrink-0 border border-white/10 rounded-full px-5 py-2.5 bg-white/[0.03] hover:border-[#FF512F]/50 hover:bg-[#FF512F]/10 transition-colors duration-300">
-                        <img :src="value.icon" :alt="value.name + ' icon'" class="w-6 h-6" loading="lazy" />
-                        <span class="font-medium text-gray-200 text-sm">{{ value.name }}</span>
-                    </div>
-                </template>
-            </div>
-        </div>
-
-        <div v-reveal="{ stagger: 0.08, y: 50 }" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
-            <div v-for="(value, index) in tectStack" :key="index"
-                class="group border border-gray-800 rounded-xl p-6 flex flex-col transition-all duration-300 hover:border-[#FF512F]/50 hover:bg-white/[0.03] hover:-translate-y-1">
-                <img :src="value.icon" :alt="value.name + ' icon'"
-                    class="w-12 h-12 mb-4 grayscale mix-blend-lighten group-hover:grayscale-0 transition-all duration-300"
-                    loading="lazy" />
-                <h3 class="text-xl font-bold mb-2">{{ value.name }}</h3>
-                <p class="opacity-70 text-sm leading-relaxed">{{ value.description }}</p>
-            </div>
-        </div>
-
-
-        <div v-reveal="{ y: 60, delay: 0.1 }" class="flex justify-center items-center mt-16">
-            <img src="../../assets/macbook.png" class="mix-blend-lighten" alt="MacBook Preview" loading="lazy" />
-        </div>
+  <section ref="sectionRef" class="py-16 md:py-24 max-w-7xl mx-auto px-4">
+    <!-- Header -->
+    <div v-reveal="{ y: 40 }" class="text-center mb-12">
+      <span class="apple-caption uppercase tracking-[0.25em] text-[#adabc7] font-medium block mb-3">
+        Core Capabilities
+      </span>
+      <h2 class="apple-display-lg text-[#f5f5f7] mb-3">
+        Technical Stack &amp; Tools
+      </h2>
+      <p class="apple-body text-[#adabc7] max-w-2xl mx-auto">
+        Battle-tested technologies selected for resilience, maintainability, and enterprise-grade performance.
+      </p>
     </div>
 
+    <!-- Ticker Track -->
+    <div v-reveal="{ y: 20 }" class="marquee-paused relative my-10 overflow-hidden">
+      <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#09090d] to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#09090d] to-transparent z-10 pointer-events-none"></div>
+      <div class="marquee-track items-center gap-4 py-2">
+        <template v-for="n in 2" :key="n">
+          <div
+            v-for="(tech, index) in techStack"
+            :key="index + '-' + n"
+            class="flex items-center gap-3 shrink-0 rounded-full border border-white/10 bg-white/[0.035] px-5 py-2 hover:border-white/20 hover:bg-white/[0.06] transition-colors duration-200"
+          >
+            <img :src="tech.icon" :alt="tech.name" class="w-5 h-5 object-contain" loading="lazy" />
+            <span class="text-sm font-normal text-[#f5f5f7]">{{ tech.name }}</span>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Grid of Tech Cards (Linear & Apple Spotlight Cards) -->
+    <div v-reveal="{ stagger: 0.08, y: 40 }" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+      <div
+        v-for="(tech, index) in techStack"
+        :key="index"
+        v-spotlight
+        class="spotlight-card group rounded-2xl border border-white/10 bg-[#0c0b13] p-6 flex flex-col justify-between transition-all duration-300 hover:border-white/25 hover:bg-[#100f19] apple-product-shadow"
+      >
+        <div>
+          <div class="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.04] p-2.5 mb-5 flex items-center justify-center">
+            <img
+              :src="tech.icon"
+              :alt="tech.name"
+              class="w-full h-full object-contain grayscale opacity-80 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-300"
+              loading="lazy"
+            />
+          </div>
+          <h3 class="text-lg font-semibold text-[#f5f5f7] mb-2 tracking-tight">{{ tech.name }}</h3>
+          <p class="apple-body text-sm text-[#adabc7] leading-relaxed">{{ tech.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hardware Showcase (MacBook with signature product shadow and scroll scrub) -->
+    <div ref="macbookRef" class="flex justify-center items-center mt-20 relative">
+      <div class="relative max-w-3xl w-full flex justify-center">
+        <img
+          src="../../assets/macbook.png"
+          class="w-full h-auto object-contain relative z-10"
+          alt="MacBook Engineering Platform"
+          loading="lazy"
+        />
+        <!-- Signature Ground Drop Shadow -->
+        <div
+          class="absolute bottom-4 w-4/5 h-10 bg-black/80 blur-2xl rounded-full z-0 pointer-events-none"
+        ></div>
+      </div>
+    </div>
+  </section>
 </template>
