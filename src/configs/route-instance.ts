@@ -6,36 +6,36 @@ const routes = [
     path: '/',
     component: HomePages,
     meta: {
-      title: 'Creative Developer & Frontend Engineer',
+      title: 'Software Engineer & Platform Architect',
       description:
-        'Portfolio of Mochammad Ilham Maulana — creative developer crafting high-performance web experiences, micro-frontends, and scalable interfaces.',
+        'Portfolio of Mochammad Ilham Maulana — Software Engineer architecting high-concurrency fintech platforms, modular micro-frontends, and distributed enterprise web systems.',
     },
   },
   {
     path: '/works',
     component: () => import('@/pages/works/WorksPage.vue'),
     meta: {
-      title: 'Selected Works',
+      title: 'Selected Works & Production Platforms',
       description:
-        'A curated collection of projects spanning fintech, telecom, and corporate platforms — from banking systems and MLOps tools to marketing websites.',
+        'Curated software engineering portfolio featuring Bank BRI Qlola Cash Management, Telkomsel MLOps, IFG Life, and scalable web architectures.',
     },
   },
   {
     path: '/experience',
     component: () => import('@/pages/experience/ExperiencePage.vue'),
     meta: {
-      title: 'Experience',
+      title: 'Work Experience & Track Record',
       description:
-        'Frontend engineering journey across consultancy, fintech, and banking sectors — building enterprise-scale products.',
+        'Software engineering track record across Bank BRI, Accenture, and enterprise consultancies—building mission-critical platforms with strict SLAs.',
     },
   },
   {
     path: '/services',
     component: () => import('@/pages/services/ServicePage.vue'),
     meta: {
-      title: 'Services',
+      title: 'Engineering Services & Architecture',
       description:
-        'Frontend development, backend development, and UI/UX design — full-stack delivery with a focus on performance and scalable architecture.',
+        'Full-cycle software engineering, micro-frontend architecture, and high-concurrency distributed backend services designed for reliability and scale.',
     },
   },
   {

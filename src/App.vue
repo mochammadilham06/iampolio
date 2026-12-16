@@ -16,9 +16,13 @@ let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 
 onMounted(() => {
   const lenis = new Lenis({
-    duration: 1.6,
+    duration: 1.25,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    orientation: 'vertical',
+    gestureOrientation: 'vertical',
     smoothWheel: !prefersReducedMotion(),
+    wheelMultiplier: 1.0,
+    touchMultiplier: 1.5,
   });
 
   lenisRef.value = lenis;
@@ -64,7 +68,7 @@ provide('lenis', lenisRef);
     <Cursor />
     <!-- Scroll progress bar -->
     <div class="fixed top-0 left-0 right-0 z-[60] h-[3px] pointer-events-none">
-      <div ref="progressBar" style="transform: scaleX(0)" class="h-full w-full origin-left bg-gradient-to-r from-[#FF512F] to-[#F09819]"></div>
+      <div ref="progressBar" style="transform: scaleX(0)" class="h-full w-full origin-left bg-gradient-to-r from-[#FF512F] via-[#FF6B4D] to-[#F09819] shadow-[0_0_10px_rgba(255,81,47,0.7)]"></div>
     </div>
     <RouterView v-slot="{ Component, route }">
       <transition name="cinematic" mode="out-in">

@@ -8,9 +8,9 @@ const router = useRouter();
 
 const navPath = ref([
   { name: "Home", path: "/" },
-  { name: "Services", path: "/services" },
-  { name: "Experience", path: "/experience" },
   { name: "Works", path: "/works" },
+  { name: "Experience", path: "/experience" },
+  { name: "Services", path: "/services" },
 ]);
 
 const scrolled = ref(false);
@@ -19,9 +19,7 @@ const menuOpen = ref(false);
 const overlayEl = ref<HTMLElement | null>(null);
 const hamburgerBtn = ref<HTMLButtonElement | null>(null);
 
-// Focus management: move focus into the menu dialog on open, restore it to the
-// hamburger button on close (so keyboard/tab users never land on page content
-// hidden behind the overlay).
+// Focus management: move focus into the menu dialog on open, restore it on close
 watch(menuOpen, async (open) => {
   if (open) {
     await nextTick();
@@ -39,7 +37,7 @@ const handleRedirect = () => {
 
 const onScroll = () => {
   const y = window.scrollY;
-  scrolled.value = y > 40;
+  scrolled.value = y > 30;
   hidden.value = y > lastScrollY && y > 240 && !menuOpen.value;
   lastScrollY = y;
 };
@@ -68,59 +66,87 @@ const goTo = (path: string) => {
 
 <template>
   <header
-    class="fixed top-0 z-50 w-full px-3 py-3 transition-all duration-500"
-    :class="[hidden ? '-translate-y-[110%]' : 'translate-y-0', scrolled ? 'py-2.5' : 'py-3']"
+    class="fixed top-0 z-50 w-full px-4 py-3 transition-all duration-300"
+    :class="[hidden ? '-translate-y-[115%]' : 'translate-y-0', scrolled ? 'py-2.5' : 'py-3.5']"
   >
     <div class="w-full max-w-4xl mx-auto">
       <div
-        class="bg-white/85 backdrop-blur-xl w-full mx-auto px-3 py-3 flex justify-between items-center text-[#121120] rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.12)] ring-1 ring-black/5 transition-all duration-500"
-        :class="scrolled ? 'py-2' : 'py-3'"
+        class="bg-[#09090d]/85 backdrop-blur-2xl backdrop-saturate-180 w-full mx-auto px-3.5 py-2 flex justify-between items-center text-[#f5f5f7] rounded-full border border-white/10 shadow-[0_12px_36px_-10px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300"
+        :class="scrolled ? 'bg-[#09090d]/95 border-white/15' : 'bg-[#09090d]/80'"
       >
-        <div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 cursor-pointer" @click="goTo('/')">
-          <img src="@/assets/logo.png" alt="Logo" class="w-full h-full object-cover rounded-full" loading="eager" fetchpriority="high" />
-        </div>
+        <!-- Logo -->
+        <button
+          type="button"
+          class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 cursor-pointer border border-white/10 transition-transform duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#FF6B4D]"
+          aria-label="Go to homepage"
+          @click="goTo('/')"
+        >
+          <img
+            src="@/assets/logo.png"
+            alt="Logo"
+            class="w-full h-full object-cover rounded-full"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </button>
 
-        <!-- Desktop nav -->
-        <nav class="hidden md:flex gap-1 items-center font-medium bg-[#121120]/5 rounded-full p-1">
+        <!-- Desktop Navigation (Apple nav-link style: 13px, tracking -0.12px, clean pill items) -->
+        <nav
+          class="hidden md:flex items-center gap-1 bg-white/[0.04] border border-white/5 rounded-full p-1"
+          aria-label="Main Navigation"
+        >
           <RouterLink
             v-for="path in navPath"
             :key="path.path"
             :to="path.path"
-            class="px-4 py-1.5 rounded-full text-sm transition-all duration-300 hover:text-[#FF512F]"
-            :class="route.path === path.path ? 'bg-[#FF512F] text-white shadow-[0_4px_14px_rgba(255,81,47,0.4)]' : 'text-gray-600 hover:bg-[#121120]/5'"
+            class="px-4 py-1.5 rounded-full text-[13px] font-normal transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#FF6B4D]"
+            :class="[
+              route.path === path.path
+                ? 'bg-[#FF512F] text-white shadow-none font-medium'
+                : 'text-[#adabc7] hover:text-[#f5f5f7] hover:bg-white/5'
+            ]"
           >
             {{ path.name }}
           </RouterLink>
         </nav>
 
+        <!-- Action / Hamburger -->
         <div class="flex items-center gap-2">
           <Button
-            variant="ghost"
+            variant="primary"
             label="LinkedIn"
             size="sm"
             type="button"
             class="!rounded-full hidden sm:inline-flex"
             @click="handleRedirect"
           />
-          <!-- Hamburger mobile -->
+
+          <!-- Mobile Hamburger button -->
           <button
             ref="hamburgerBtn"
-            class="md:hidden w-11 h-11 rounded-full flex flex-col items-center justify-center gap-[5px] bg-[#121120] hover:bg-[#FF512F] transition-colors duration-300 cursor-pointer"
+            class="md:hidden w-10 h-10 rounded-full flex flex-col items-center justify-center gap-[5px] bg-white/5 border border-white/10 hover:bg-white/10 transition-colors duration-200 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FF6B4D]"
             :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
             :aria-expanded="menuOpen"
             @click="menuOpen = !menuOpen"
           >
-            <span class="block w-5 h-[2px] bg-white rounded transition-all duration-300" :class="menuOpen ? 'translate-y-[7px] rotate-45' : ''"></span>
-            <span class="block w-5 h-[2px] bg-white rounded transition-all duration-300" :class="menuOpen ? 'opacity-0' : ''"></span>
-            <span class="block w-5 h-[2px] bg-white rounded transition-all duration-300" :class="menuOpen ? '-translate-y-[7px] -rotate-45' : ''"></span>
+            <span
+              class="block w-4 h-[1.5px] bg-[#f5f5f7] rounded-full transition-all duration-200"
+              :class="menuOpen ? 'translate-y-[6.5px] rotate-45' : ''"
+            ></span>
+            <span
+              class="block w-4 h-[1.5px] bg-[#f5f5f7] rounded-full transition-all duration-200"
+              :class="menuOpen ? 'opacity-0' : ''"
+            ></span>
+            <span
+              class="block w-4 h-[1.5px] bg-[#f5f5f7] rounded-full transition-all duration-200"
+              :class="menuOpen ? '-translate-y-[6.5px] -rotate-45' : ''"
+            ></span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile overlay menu: Teleported to <body> so the header's translate
-         property (Tailwind v4) cannot trap its position:fixed inside the ~96px
-         header box, which cut off the top items. -->
+    <!-- Mobile overlay menu -->
     <Teleport to="body">
       <transition name="menu">
         <div
@@ -130,22 +156,32 @@ const goTo = (path: string) => {
           aria-modal="true"
           aria-label="Navigation menu"
           tabindex="-1"
-          class="md:hidden fixed inset-0 z-40 bg-[#121120]/95 backdrop-blur-xl flex flex-col items-center justify-center gap-5 sm:gap-8 px-6 outline-none"
+          class="md:hidden fixed inset-0 z-40 bg-[#09090d]/98 backdrop-blur-2xl flex flex-col items-center justify-center gap-6 px-6 outline-none"
           @click.self="menuOpen = false"
         >
-          <div class="hero-glow w-[400px] h-[400px] bg-[#FF512F]/15 top-0 right-0"></div>
-          <RouterLink
-            v-for="(path, index) in navPath"
-            :key="path.path"
-            :to="path.path"
-            class="menu-item text-4xl sm:text-5xl leading-tight font-black tracking-tight text-white/90 transition-colors duration-300 hover:text-[#FF512F] focus-visible:text-[#FF512F]"
-            :class="route.path === path.path ? 'text-[#FF512F]' : ''"
-            :style="{ transitionDelay: `${index * 60}ms` }"
-            @click="menuOpen = false"
-          >
-            {{ path.name }}
-          </RouterLink>
-          <Button variant="primary" label="LinkedIn" size="lg" class="!rounded-full menu-item" @click="handleRedirect" />
+          <div class="flex flex-col items-center gap-4 w-full max-w-xs">
+            <RouterLink
+              v-for="(path, index) in navPath"
+              :key="path.path"
+              :to="path.path"
+              class="menu-item text-3xl font-semibold tracking-tight text-[#f5f5f7] hover:text-[#FF512F] transition-colors duration-200 py-1"
+              :class="route.path === path.path ? 'text-[#FF512F]' : ''"
+              :style="{ transitionDelay: `${index * 50}ms` }"
+              @click="menuOpen = false"
+            >
+              {{ path.name }}
+            </RouterLink>
+          </div>
+
+          <div class="w-16 h-px bg-white/10 my-2"></div>
+
+          <Button
+            variant="primary"
+            label="Connect on LinkedIn"
+            size="md"
+            class="!rounded-full w-full max-w-xs"
+            @click="handleRedirect"
+          />
         </div>
       </transition>
     </Teleport>
@@ -155,19 +191,19 @@ const goTo = (path: string) => {
 <style scoped>
 .menu-enter-active,
 .menu-leave-active {
-  transition: opacity 0.4s ease;
+  transition: opacity 0.3s ease;
 }
 .menu-enter-from,
 .menu-leave-to {
   opacity: 0;
 }
 .menu-enter-active .menu-item {
-  animation: menuIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: menuIn 0.35s cubic-bezier(0.2, 0, 0, 1) both;
 }
 @keyframes menuIn {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;

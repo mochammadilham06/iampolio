@@ -14,9 +14,9 @@
 export const SITE_URL = "https://iampolio.pages.dev";
 
 export const DEFAULT_TITLE =
-  "Mochammad Ilham Maulana — Creative Developer & Frontend Engineer";
+  "Mochammad Ilham Maulana — Software Engineer & Platform Architect";
 export const DEFAULT_DESCRIPTION =
-  "Portfolio of Mochammad Ilham Maulana — a creative developer building high-performance web experiences, micro-frontends, and scalable interfaces for enterprises and startups worldwide.";
+  "Portfolio of Mochammad Ilham Maulana — Software Engineer architecting high-concurrency transactional platforms, distributed microservices, and enterprise software systems.";
 
 function upsertMeta(attr: "name" | "property", key: string, content: string) {
   if (typeof document === "undefined") return;
