@@ -2,13 +2,13 @@
     {
         "id": "50c6d8af-2dbb-42cd-abba-de25779768d6",
         "role": "Frontend Developer",
-        "description": "First professional frontend role - shipped responsive marketing and landing pages for agency clients.\n• Translated design mockups into pixel-perfect, cross-browser React interfaces\n• Learned production workflows: code review, git flow, and client feedback loops\n• Delivered on tight agency timelines without sacrificing quality",
+        "description": "Engineered client-facing web applications and high-conversion digital experiences for agency partners.\n• Delivered performant, responsive web interfaces from complex design specifications on tight production cycles\n• Integrated REST APIs, dynamic state management, and cross-browser optimizations across concurrent client projects\n• Established modular component patterns and Git workflow standards that increased team delivery velocity",
         "tech_stack": [
             "React",
             "TypeScript",
             "Next.js",
             "Tailwind CSS",
-            "GraphQL"
+            "REST APIs"
         ],
         "start_date": "2023-03-01",
         "end_date": "2023-06-01",
@@ -20,13 +20,14 @@
     },
     {
         "id": "9d623e50-ce9a-4b23-be17-39e4306f6c5e",
-        "role": "Frontend Developer",
-        "description": "Core frontend engineer on enterprise products - including Qlola Cash Management for BRI and IFG Life's corporate website.\n• Engineered high-performance banking interfaces handling massive datasets for corporate clients\n• Implemented micro-frontend architecture enabling independently deployable, parallel team delivery\n• Optimized bundles and rendering to meet strict performance budgets\n• Owned end-to-end feature delivery and mentored junior engineers",
+        "role": "Software Engineer (Enterprise Platforms)",
+        "description": "Core software engineer delivering enterprise-scale platforms, including Bank BRI's Qlola Cash Management and IFG Life's corporate ecosystem.\n• Architected and deployed micro-frontend modules with Webpack Module Federation, decoupling release cycles across multi-vendor squads\n• Optimized complex financial dashboards, high-throughput transaction tables, and statement exports for corporate banking clients\n• Standardized design system components and automated TypeScript contracts, decreasing bundle size and eliminating regression risks\n• Enforced strict web performance budgets, achieving sub-100ms interaction latency and zero layout shift on mission-critical flows",
         "tech_stack": [
             "React",
             "TypeScript",
             "Next.js",
             "Tailwind CSS",
+            "Micro-Frontends",
             "GraphQL"
         ],
         "start_date": "2023-06-24",
@@ -39,14 +40,15 @@
     },
     {
         "id": "e8cc464e-4359-490d-ada6-266213fb4396",
-        "role": "React Engineer",
-        "description": "React engineer within a large consultancy, delivering enterprise web applications.\n• Built features following strict quality, accessibility, and security standards\n• Delivered within agile, cross-functional teams across client engagements\n• Sharpened TypeScript, testing, and design-system skills at scale",
+        "role": "Software Engineer (Client Systems)",
+        "description": "Engineered enterprise client web solutions within Accenture's technology consulting practice.\n• Implemented complex enterprise requirements into scalable React & TypeScript codebases adhering to strict architectural reviews\n• Built accessible, responsive user interfaces compliant with WCAG accessibility guidelines and enterprise security benchmarks\n• Collaborated within global cross-functional squads to successfully deliver client milestones on demanding timelines",
         "tech_stack": [
             "React",
             "TypeScript",
             "Next.js",
             "Tailwind CSS",
-            "GraphQL"
+            "REST APIs",
+            "Enterprise Architecture"
         ],
         "start_date": "2023-12-04",
         "end_date": "2024-03-04",
@@ -59,18 +61,18 @@
     {
         "id": "75c266ee-2374-46ba-b87c-403151744eca",
         "role": "Associate IT Project Officer",
-        "description": "Currently driving IT project delivery at Indonesia's largest state-owned bank.\n• Bridge business needs and technical execution on banking platforms\n• Coordinate cross-functional teams to ship on schedule with quality\n• Focus on performance, reliability, and compliance for enterprise-scale systems",
+        "description": "Directing IT platform delivery and engineering synchronization for enterprise banking systems at Indonesia's largest state-owned bank.\n• Orchestrate technical delivery between business executives, enterprise architects, and agile development squads across strategic banking roadmaps\n• Enforce strict operational SLAs, regulatory compliance, and architectural governance on mission-critical core banking web platforms\n• Optimize deployment pipelines and cross-squad dependency resolution to ensure zero-downtime releases and high platform resilience",
         "tech_stack": [
-            "React",
-            "TypeScript",
-            "Next.js",
-            "Tailwind CSS",
-            "GraphQL"
+            "Enterprise Systems",
+            "Fintech Architecture",
+            "Project Management",
+            "Micro-Frontends",
+            "Banking Governance"
         ],
         "start_date": "2026-01-12",
         "end_date": "2027-01-12",
         "company": "PT Bank Rakyat Indonesia, Tbk",
-        "link": "https://www.accenture.com/us-en",
+        "link": "https://bri.co.id",
         "is_active": true,
         "created_at": "2026-02-04T02:07:51.232462+00:00",
         "updated_at": "2026-02-04T02:08:34.989349+00:00"

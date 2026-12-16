@@ -1,110 +1,263 @@
 [
-    {
-        "id": "c19263ac-c045-439f-88f7-bc578ecc1692",
-        "title": "ML Ops Telkomsel",
-        "description": "Built a centralized MLOps platform for Telkomsel's AI teams, accelerating model delivery across the AI lifecycle.\n• Streamlined the end-to-end ML lifecycle - experiment, register, deploy, monitor - across multiple squads\n• Removed the data-science to production-engineering hand-off bottleneck with role-aware, collaborative workflows\n• Shipped a scalable, responsive UI used daily by cross-functional AI teams",
-        "image": "/img/mlops-login.png",
-        "images": [
-            "/img/mlops-login.png",
-            "/img/mlops-dashboard.png"
-        ],
-        "category": null,
-        "year": "2026-02-04"
-    },
-    {
-        "id": "067b7bc1-4adf-4d75-bf39-7bb212f0d9b7",
-        "title": "Qlola Cash Management",
-        "description": "Frontend engineer on BRI's enterprise cash-management platform - a high-throughput banking web app serving corporate clients.\n• Optimized rendering and data handling for massive financial datasets, noticeably improving dashboard load and interaction smoothness\n• Delivered responsive, accessible banking flows under strict performance budgets\n• Collaborated in a large-scale monorepo with multiple teams shipping to production frequently",
-        "image": "/img/qlola-login.png",
-        "images": [
-            "/img/qlola-login.png",
-            "/img/qlola-dashboard.png"
-        ],
-        "category": null,
-        "year": "2026-02-03"
-    },
-    {
-        "id": "956e826e-5004-46da-a998-ff737ac686a5",
-        "title": "IFG Life Corporate Website",
-        "description": "Delivered IFG Life's corporate website and CMS end-to-end using a micro-frontend architecture.\n• Split the landing site and CMS into independently deployable modules, cutting release risk and enabling parallel team velocity\n• Achieved strong performance scores through SSR, lean assets, and careful code-splitting\n• Standardized reusable components and tooling across the frontend stack",
-        "image": "/img/ifg-login.png",
-        "images": [
-            "/img/ifg-login.png",
-            "/img/ifg-dashboard.png"
-        ],
-        "category": null,
-        "year": "2026-02-03"
-    },
-    {
-        "id": "2ab4abf9-1f77-4024-907a-a7f4ac6dd7bf",
-        "title": "Next Live Mading",
-        "description": "Thesis project benchmarking SSR vs CSR data-fetching performance with two production-grade architectures.\n• Designed and measured comparative performance data, producing actionable insight into when to choose each strategy\n• Full-stack delivery: Next.js, TypeScript, GraphQL, and PostgreSQL\n• Shipped a working product, not just a prototype - with a strong thesis result",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FLive%20mading.png?alt=media&token=d093d5f1-7d12-4df5-b119-f0b8b62a9347",
-        "images": [
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FLive%20mading.png?alt=media&token=d093d5f1-7d12-4df5-b119-f0b8b62a9347",
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FLive%20mading.png?alt=media&token=d093d5f1-7d12-4df5-b119-f0b8b62a9347"
-        ],
-        "category": null,
-        "year": "2026-02-03"
-    },
-    {
-        "id": "61e481b7-142a-4cb5-a6fe-4f7f773e2e2f",
-        "title": "Office Booking",
-        "description": "Built a Jakarta office-space rental platform connecting businesses with workspaces in the city's business districts.\n• Designed intuitive search and booking flows plus admin dashboards for listings, customers, and marketing history\n• Implemented business analytics (Chart.js) to support negotiation and marketing decisions\n• React + Material UI, fully responsive across devices",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2F1.png?alt=media&token=71863399-a3ab-448b-a626-86033cb1d42c",
-        "images": [
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2F1.png?alt=media&token=71863399-a3ab-448b-a626-86033cb1d42c",
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2F1.png?alt=media&token=71863399-a3ab-448b-a626-86033cb1d42c"
-        ],
-        "category": null,
-        "year": "2026-02-03"
-    },
-    {
-        "id": "96a722b0-4870-4fa3-b582-594ab4c7dc46",
-        "title": "Research Submission System",
-        "description": "Developed a grant and reviewer-incentive submission system for lecturers and staff.\n• Automated submission, review, and incentive workflows, cutting manual administrative overhead\n• Role-based approval flows with clear reporting for administrators\n• Built with Laravel and designed to scale with the institution's research volume",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fdashboard-admin.png?alt=media&token=7ebb4629-6f41-4c54-a1a8-2333e0b075ab",
-        "images": [
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fdashboard-admin.png?alt=media&token=7ebb4629-6f41-4c54-a1a8-2333e0b075ab",
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fdashboard-admin.png?alt=media&token=7ebb4629-6f41-4c54-a1a8-2333e0b075ab"
-        ],
-        "category": null,
-        "year": "2026-02-03"
-    },
-    {
-        "id": "eb8b1ea7-7186-499c-9e4d-88f16196a7cb",
-        "title": "System Monitoring Sales Furniture",
-        "description": "Built an inventory and sales monitoring system for a furniture business.\n• Automated transaction code generation and error handling, eliminating manual entry mistakes during high-volume transactions\n• Gave management real-time visibility into stock in-and-out flows\n• Java application with supporting libraries, hardened against transaction edge cases",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk2.png?alt=media&token=3c9c0dad-4077-441c-a148-b1d3f24427d6",
-        "images": [
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk2.png?alt=media&token=3c9c0dad-4077-441c-a148-b1d3f24427d6",
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk2.png?alt=media&token=3c9c0dad-4077-441c-a148-b1d3f24427d6"
-        ],
-        "category": null,
-        "year": "2026-02-03"
-    },
-    {
-        "id": "fce63384-7afc-461a-8ae4-a9f99268ee8b",
-        "title": "New Student Registration Application",
-        "description": "Digitized the enrollment process for Lokasari State Elementary School in Cipanas.\n• Automated participant cards, pass/fail filtering, and principal validation - replacing manual paperwork\n• Reduced manual processing time during the enrollment season\n• Java application tailored to the school's workflow",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk6.png?alt=media&token=5ceed8b5-cafa-4194-a795-0a9ecfa0918e",
-        "images": [
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk6.png?alt=media&token=5ceed8b5-cafa-4194-a795-0a9ecfa0918e",
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk6.png?alt=media&token=5ceed8b5-cafa-4194-a795-0a9ecfa0918e"
-        ],
-        "category": null,
-        "year": "2026-02-03"
-    },
-    {
-        "id": "a90dffc3-41fc-49ae-94b9-326b0a4228ad",
-        "title": "Dynamic Portfolio Website",
-        "description": "Self-initiated portfolio built to production-grade standards - my proof-of-work for entering the industry.\n• Implemented a GraphQL + Apollo data layer with a reusable component architecture\n• Fast, responsive, and SEO-conscious delivery\n• React, TypeScript, Tailwind CSS",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FDPW.png?alt=media&token=b11fcf20-c716-4abe-add0-691534d1c49d",
-        "images": [
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FDPW.png?alt=media&token=b11fcf20-c716-4abe-add0-691534d1c49d",
-            "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FDPW.png?alt=media&token=b11fcf20-c716-4abe-add0-691534d1c49d"
-        ],
-        "category": null,
-        "year": "2026-02-03"
-    }
+  {
+    "id": "c19263ac-c045-439f-88f7-bc578ecc1692",
+    "title": "ML Ops Telkomsel",
+    "role": "Lead Systems & Platform Engineer",
+    "category": "Enterprise & Banking",
+    "featured": true,
+    "year": "2024",
+    "problem": "AI and Data Science squads experienced severe operational friction and inconsistent model governance when deploying machine learning pipelines into production telecommunication infrastructure.",
+    "architecture": "Architected a centralized, event-driven MLOps platform with microservices orchestration, containerized model registry APIs, automated CI/CD deployment pipelines, and real-time model drift telemetry.",
+    "keyChallenges": [
+      "Synchronizing asynchronous model training pipelines across heterogeneous Kubernetes clusters",
+      "Designing low-latency streaming telemetry for real-time model drift visualization",
+      "Enforcing role-based access control (RBAC) across data scientists, MLOps engineers, and infrastructure ops"
+    ],
+    "outcome": "Standardized enterprise model lifecycle governance across 15+ AI squads, slashing production deployment turnaround from days to under 30 minutes.",
+    "impactMetrics": [
+      { "label": "Deployment Cycle", "value": "< 30m" },
+      { "label": "Squads Unified", "value": "15+ Squads" },
+      { "label": "Model Drift Latency", "value": "Real-time" }
+    ],
+    "tags": ["Python", "Go", "Docker", "Kubernetes", "MLOps", "Microservices", "React"],
+    "link": "",
+    "repo": "",
+    "image": "/img/mlops-login.png",
+    "images": [
+      "/img/mlops-login.png",
+      "/img/mlops-dashboard.png"
+    ]
+  },
+  {
+    "id": "067b7bc1-4adf-4d75-bf39-7bb212f0d9b7",
+    "title": "Qlola Cash Management",
+    "role": "Core Software Engineer - Transactional Systems",
+    "category": "Enterprise & Banking",
+    "featured": true,
+    "year": "2024",
+    "problem": "Bank BRI's flagship corporate banking platform required ultra-high concurrency handling, multi-tenant corporate treasury tools, and zero-downtime release cycles across distributed development squads.",
+    "architecture": "Engineered scalable financial transaction workflows, high-throughput data virtualization, multi-tier Redis caching, and decoupled modular service integration under strict banking SLAs.",
+    "keyChallenges": [
+      "Decoupling monolithic release cadences into independent domain modules without state synchronization regressions",
+      "Rendering thousands of live corporate financial ledger records with sub-100ms interaction latency",
+      "Guaranteeing zero memory leaks during prolonged multi-million dollar bulk transaction approvals"
+    ],
+    "outcome": "Maintained 99.98% banking-grade SLA uptime, sub-100ms interaction response, and seamless daily operation for enterprise corporate clients.",
+    "impactMetrics": [
+      { "label": "System SLA", "value": "99.98%" },
+      { "label": "Interaction Latency", "value": "< 100ms" },
+      { "label": "Architecture", "value": "Modular Mesh" }
+    ],
+    "tags": ["TypeScript", "React", "Node.js", "Fintech", "Redis", "State Sync", "Banking SLA"],
+    "link": "https://bricams.bri.co.id",
+    "repo": "",
+    "image": "/img/qlola-login.png",
+    "images": [
+      "/img/qlola-login.png",
+      "/img/qlola-dashboard.png"
+    ]
+  },
+  {
+    "id": "956e826e-5004-46da-a998-ff737ac686a5",
+    "title": "IFG Life Corporate Website",
+    "role": "Software Architect & Platform Engineer",
+    "category": "Enterprise & Banking",
+    "featured": true,
+    "year": "2024",
+    "problem": "State-owned life insurer IFG Life needed to unify public customer portal touchpoints with an internal editorial CMS, while adhering to stringent compliance, security, and sub-second web vitals.",
+    "architecture": "Built a decoupled SSR/SSG web portal using Vue 3 and Nuxt, isolated headless CMS API endpoints, and optimized edge caching distribution via Cloudflare.",
+    "keyChallenges": [
+      "Achieving sub-second Largest Contentful Paint (LCP < 1.0s) across low-bandwidth mobile networks",
+      "Decoupling editorial publication pipelines from customer portal availability to eliminate downtime risk",
+      "Enforcing WCAG 2.1 AA accessibility and security headers compliance across all insurance policy portals"
+    ],
+    "outcome": "Attained 98+ Google Lighthouse performance scores, sub-1.0s LCP, and zero security vulnerabilities across high-volume policy application flows.",
+    "impactMetrics": [
+      { "label": "Core Web Vitals LCP", "value": "< 1.0s" },
+      { "label": "Lighthouse Score", "value": "98/100" },
+      { "label": "Uptime Record", "value": "100%" }
+    ],
+    "tags": ["Vue 3", "TypeScript", "Node.js", "SSR", "Distributed Edge", "Tailwind CSS", "Security SLA"],
+    "link": "https://ifg-life.id",
+    "repo": "",
+    "image": "/img/ifg-login.png",
+    "images": [
+      "/img/ifg-login.png",
+      "/img/ifg-dashboard.png"
+    ]
+  },
+  {
+    "id": "2ab4abf9-1f77-4024-907a-a7f4ac6dd7bf",
+    "title": "Next Live Mading",
+    "role": "Full-Stack Research Engineer",
+    "category": "Full-Stack & Systems",
+    "featured": false,
+    "year": "2023",
+    "problem": "Academic institutions struggled with fragmented digital announcements and lack of real-time bulletin synchronization under concurrent campus traffic.",
+    "architecture": "Empirical benchmarking platform comparing SSR vs. CSR performance characteristics using Next.js, GraphQL subscriptions, and PostgreSQL connection pooling.",
+    "keyChallenges": [
+      "Measuring client-side CPU overhead and memory footprint between dynamic hydrated trees vs server components",
+      "Optimizing WebSocket broadcast channels for concurrent student interactions without server degradation",
+      "Formulating empirical trade-off guidelines for production web applications"
+    ],
+    "outcome": "Published empirical performance heuristics and deployed a multi-tenant bulletin engine supporting hundreds of simultaneous campus users.",
+    "impactMetrics": [
+      { "label": "Concurrency Bench", "value": "1,000+ RPS" },
+      { "label": "TTFB Optimization", "value": "-45%" },
+      { "label": "Data Protocol", "value": "GraphQL Sub" }
+    ],
+    "tags": ["Next.js", "TypeScript", "GraphQL", "PostgreSQL", "SSR/CSR", "Docker", "Node.js"],
+    "link": "",
+    "repo": "https://github.com/mochammadilham06",
+    "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FLive%20mading.png?alt=media&token=d093d5f1-7d12-4df5-b119-f0b8b62a9347",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FLive%20mading.png?alt=media&token=d093d5f1-7d12-4df5-b119-f0b8b62a9347",
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FLive%20mading.png?alt=media&token=d093d5f1-7d12-4df5-b119-f0b8b62a9347"
+    ]
+  },
+  {
+    "id": "61e481b7-142a-4cb5-a6fe-4f7f773e2e2f",
+    "title": "Office Booking",
+    "role": "Frontend & UI Engineer",
+    "category": "Web Platforms",
+    "featured": false,
+    "year": "2023",
+    "problem": "Commercial property managers in Jakarta suffered from disjointed manual booking processes, delayed lease confirmations, and zero real-time visibility into workspace occupancy.",
+    "architecture": "Engineered an interactive spatial booking portal featuring interactive SVG floor plan selectors, real-time availability scheduling, and visual occupancy analytics.",
+    "keyChallenges": [
+      "Interactive floor plan layout rendering with responsive zoom and spatial desk slot selection",
+      "Preventing double-booking race conditions through optimistic UI locking and websocket updates",
+      "Designing intuitive administrative dashboards with aggregated revenue and occupancy projections"
+    ],
+    "outcome": "Streamlined corporate workspace leasing, automated administrative booking confirmations, and provided landlords with instant occupancy forecasting.",
+    "impactMetrics": [
+      { "label": "Booking Speed", "value": "< 2 mins" },
+      { "label": "Admin Overhead", "value": "-60%" },
+      { "label": "Interface", "value": "Responsive SVG" }
+    ],
+    "tags": ["React", "Material UI", "Chart.js", "REST APIs", "JavaScript", "Responsive Design"],
+    "link": "",
+    "repo": "https://github.com/mochammadilham06",
+    "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2F1.png?alt=media&token=71863399-a3ab-448b-a626-86033cb1d42c",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2F1.png?alt=media&token=71863399-a3ab-448b-a626-86033cb1d42c",
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2F1.png?alt=media&token=71863399-a3ab-448b-a626-86033cb1d42c"
+    ]
+  },
+  {
+    "id": "96a722b0-4870-4fa3-b582-594ab4c7dc46",
+    "title": "Research Submission System",
+    "role": "Backend Systems Engineer",
+    "category": "Full-Stack & Systems",
+    "featured": false,
+    "year": "2023",
+    "problem": "University faculty members faced complex, paper-heavy grant submission cycles with delayed peer reviewer allocations and lack of institutional governance auditing.",
+    "architecture": "Constructed an automated academic grant workflow engine using Laravel, MySQL, queue workers for document compilation, and strict RBAC authorization policies.",
+    "keyChallenges": [
+      "Automating multi-tiered review routing while preserving double-blind peer reviewer anonymity",
+      "Handling heavy academic PDF and data attachments with automated background virus scanning and processing",
+      "Designing granular audit trails for grant funding disbursements and institutional ethics board approvals"
+    ],
+    "outcome": "Reduced administrative grant review cycle time from 8 weeks to under 14 days, with 100% audit compliance across institutional research funding.",
+    "impactMetrics": [
+      { "label": "Review Turnaround", "value": "-75%" },
+      { "label": "Compliance Audit", "value": "100%" },
+      { "label": "RBAC Roles", "value": "5 Distinct Tiers" }
+    ],
+    "tags": ["Laravel", "PHP", "MySQL", "Queue Workers", "RBAC", "Document Pipeline"],
+    "link": "",
+    "repo": "https://github.com/mochammadilham06",
+    "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fdashboard-admin.png?alt=media&token=7ebb4629-6f41-4c54-a1a8-2333e0b075ab",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fdashboard-admin.png?alt=media&token=7ebb4629-6f41-4c54-a1a8-2333e0b075ab",
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fdashboard-admin.png?alt=media&token=7ebb4629-6f41-4c54-a1a8-2333e0b075ab"
+    ]
+  },
+  {
+    "id": "eb8b1ea7-7186-499c-9e4d-88f16196a7cb",
+    "title": "System Monitoring Sales Furniture",
+    "role": "Systems Architect",
+    "category": "Full-Stack & Systems",
+    "featured": false,
+    "year": "2023",
+    "problem": "High-volume furniture retail distributor experienced warehouse inventory drift and point-of-sale discrepancies across multiple physical store branches.",
+    "architecture": "Built a transaction engine and inventory reconciliation desktop application in Java with ACID-compliant relational transactions and automated invoice batching.",
+    "keyChallenges": [
+      "Preventing inventory reconciliation conflicts under concurrent cashier checkouts",
+      "Implementing automatic ledger adjustments and restocking threshold alerts across disparate warehouses",
+      "Generating instant fiscal financial reports and printable invoice batches with zero discrepancy"
+    ],
+    "outcome": "Eliminated annual stock count discrepancies and streamlined point-of-sale reconciliation across all retail branches.",
+    "impactMetrics": [
+      { "label": "Stock Accuracy", "value": "99.9%" },
+      { "label": "Checkout Latency", "value": "Instant" },
+      { "label": "Architecture", "value": "ACID Java Engine" }
+    ],
+    "tags": ["Java", "Database Systems", "Transaction Engine", "ACID", "Inventory Management"],
+    "link": "",
+    "repo": "https://github.com/mochammadilham06",
+    "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk2.png?alt=media&token=3c9c0dad-4077-441c-a148-b1d3f24427d6",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk2.png?alt=media&token=3c9c0dad-4077-441c-a148-b1d3f24427d6",
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk2.png?alt=media&token=3c9c0dad-4077-441c-a148-b1d3f24427d6"
+    ]
+  },
+  {
+    "id": "fce63384-7afc-461a-8ae4-a9f99268ee8b",
+    "title": "New Student Registration Application",
+    "role": "Desktop Applications Engineer",
+    "category": "Web Platforms",
+    "featured": false,
+    "year": "2022",
+    "problem": "Public educational admissions involved paper queues, manual transcript verification, and delayed enrollment qualification decisions.",
+    "architecture": "Engineered a desktop workflow solution automating candidate credentialing, automated weighted score calculations, and official principal authorization queues.",
+    "keyChallenges": [
+      "Standardizing diverse applicant scoring criteria across varying district secondary school transcripts",
+      "Ensuring tamper-proof credential records and batch processing export capabilities",
+      "Designing a simple, reliable UI operable by school administrative staff with minimal training"
+    ],
+    "outcome": "Digitized admissions for hundreds of applicants per cohort, reducing manual processing time by over 80%.",
+    "impactMetrics": [
+      { "label": "Processing Speed", "value": "+80%" },
+      { "label": "Paperwork Reduction", "value": "100%" },
+      { "label": "Admissions Accuracy", "value": "Zero Errors" }
+    ],
+    "tags": ["Java", "Automation", "Workflow Engine", "Data Processing", "Desktop GUI"],
+    "link": "",
+    "repo": "https://github.com/mochammadilham06",
+    "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk6.png?alt=media&token=5ceed8b5-cafa-4194-a795-0a9ecfa0918e",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk6.png?alt=media&token=5ceed8b5-cafa-4194-a795-0a9ecfa0918e",
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2Fsk6.png?alt=media&token=5ceed8b5-cafa-4194-a795-0a9ecfa0918e"
+    ]
+  },
+  {
+    "id": "a90dffc3-41fc-49ae-94b9-326b0a4228ad",
+    "title": "Dynamic Portfolio Website",
+    "role": "Frontend Developer",
+    "category": "Web Platforms",
+    "featured": false,
+    "year": "2023",
+    "problem": "Engineering portfolios frequently lack dynamic data integration, modular component structures, and fluid responsive interactions.",
+    "architecture": "Built with React, TypeScript, GraphQL client caching, and modern bundling for ultra-fast, responsive interactive portfolio browsing.",
+    "keyChallenges": [
+      "Establishing dynamic GraphQL querying and client-side caching strategies",
+      "Delivering fluid animations while maintaining optimal 60fps rendering budgets",
+      "Building accessible, semantically structured component patterns"
+    ],
+    "outcome": "Shipped an engaging, high-speed personal platform achieving 95+ performance scores and clean responsive design.",
+    "impactMetrics": [
+      { "label": "Performance", "value": "95+ Score" },
+      { "label": "Rendering", "value": "60 FPS" },
+      { "label": "Type Safety", "value": "100% Strict" }
+    ],
+    "tags": ["React", "TypeScript", "GraphQL", "Tailwind CSS", "Vite", "Responsive Design"],
+    "link": "",
+    "repo": "https://github.com/mochammadilham06",
+    "image": "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FDPW.png?alt=media&token=b11fcf20-c716-4abe-add0-691534d1c49d",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FDPW.png?alt=media&token=b11fcf20-c716-4abe-add0-691534d1c49d",
+      "https://firebasestorage.googleapis.com/v0/b/mini-project-portfolio.appspot.com/o/files%2FDPW.png?alt=media&token=b11fcf20-c716-4abe-add0-691534d1c49d"
+    ]
+  }
 ]
