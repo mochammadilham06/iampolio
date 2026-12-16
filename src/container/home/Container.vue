@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Award from './Award.vue';
+// import Award from './Award.vue';
 import Certification from './Certification.vue';
 import ImpactMetrics from './ImpactMetrics.vue';
 import ProjectProducts from './ProjectProducts.vue';
@@ -21,6 +21,6 @@ import Window from './Window.vue';
     <Window />
     <Tech />
     <Certification />
-    <Award />
+    <!-- <Award /> -->
   </div>
 </template>
