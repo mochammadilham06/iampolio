@@ -1,45 +1,51 @@
-<script setup>
+<script setup lang="ts">
 import { ref, watchEffect } from 'vue';
-import Button from '../button/Button.vue';
 
-const props = defineProps({
-    tabs: {
-        type: Array,
-        required: true,
-    },
-    initialTab: {
-        type: String,
-        default: null
-    }
-});
+const props = defineProps<{
+  tabs: string[];
+  initialTab?: string | null;
+}>();
 
-const emit = defineEmits(['tab-change']);
-const activeTab = ref(null);
+const emit = defineEmits<{
+  (e: 'tab-change', tab: string): void;
+}>();
+
+const activeTab = ref<string>('');
 
 watchEffect(() => {
-    if (props.initialTab && props.tabs.includes(props.initialTab)) {
-        activeTab.value = props.initialTab;
-    } else if (props.tabs && props.tabs.length > 0) {
-        activeTab.value = props.tabs[0];
-    }
+  if (props.initialTab && props.tabs.includes(props.initialTab)) {
+    activeTab.value = props.initialTab;
+  } else if (props.tabs && props.tabs.length > 0) {
+    activeTab.value = props.tabs[0];
+  }
 });
 
-
-const selectTab = (tab) => {
-    activeTab.value = tab;
-    emit('tab-change', tab);
+const selectTab = (tab: string) => {
+  activeTab.value = tab;
+  emit('tab-change', tab);
 };
 </script>
 
 <template>
-    <div class="inline-flex items-center p-1.5 space-x-1 bg-white/5 rounded-full shadow-inner">
-        <Button v-for="tab in props.tabs" :key="tab" @click="selectTab(tab)"
-            :variant="activeTab === tab ? 'primary' : 'ghost'" :class="[
-            'px-6 py-2 text-sm !rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-800 focus:ring-white hover:cursor-pointer',
-            {
-                'bg-white text-black shadow-sm': activeTab === tab,
-                'text-white bg-white/5 hover:text-white': activeTab !== tab
-            }
-        ]" :label="tab" />
-    </div>
+  <div
+    class="inline-flex items-center p-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md"
+    role="tablist"
+  >
+    <button
+      v-for="tab in props.tabs"
+      :key="tab"
+      type="button"
+      role="tab"
+      :aria-selected="activeTab === tab"
+      @click="selectTab(tab)"
+      :class="[
+        'px-5 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-2 focus-visible:outline-[#FF6B4D]',
+        activeTab === tab
+          ? 'bg-[#FF512F] text-white shadow-none'
+          : 'text-gray-400 hover:text-white hover:bg-white/5'
+      ]"
+    >
+      {{ tab }}
+    </button>
+  </div>
 </template>
